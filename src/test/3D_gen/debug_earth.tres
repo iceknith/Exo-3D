@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bv75puocs1m4p"]
+
+[ext_resource type="Shader" uid="uid://b4cen4inl3mdy" path="res://src/test/3D_gen/test_terrain.gdshader" id="1_7jahl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7jahl")
+shader_parameter/dirt = Color(0.36628228, 0.16767234, 1.2032687e-07, 1)
+shader_parameter/grass = Color(0, 0.30980393, 0, 1)
+shader_parameter/snow = Color(0.83098644, 0.9221725, 0.99999994, 1)
+shader_parameter/max_dirt_height = 20.0
+shader_parameter/max_grass_height = 50.0
+shader_parameter/u_transition_mask = 0

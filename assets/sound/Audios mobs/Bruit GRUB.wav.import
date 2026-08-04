@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://br8bu61icipkh"
+path="res://.godot/imported/Bruit GRUB.wav-dab3dd074cfa1e9a3e8a5b792019e67c.sample"
+
+[deps]
+
+source_file="res://assets/sound/Audios mobs/Bruit GRUB.wav"
+dest_files=["res://.godot/imported/Bruit GRUB.wav-dab3dd074cfa1e9a3e8a5b792019e67c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

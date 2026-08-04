@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cykumu8uxbi14"
+path="res://.godot/imported/Bruit trigger moyen mob FINAL.wav-6c350d5e90ee86a5fd88158f3198c032.sample"
+
+[deps]
+
+source_file="res://assets/sound/Bruit trigger moyen mob FINAL.wav"
+dest_files=["res://.godot/imported/Bruit trigger moyen mob FINAL.wav-6c350d5e90ee86a5fd88158f3198c032.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

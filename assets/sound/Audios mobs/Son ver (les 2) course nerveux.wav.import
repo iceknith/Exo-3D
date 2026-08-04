@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0wl0uwc6jxtc"
+path="res://.godot/imported/Son ver (les 2) course nerveux.wav-7aedc2c7d4027c24ee65dd86acdc01d4.sample"
+
+[deps]
+
+source_file="res://assets/sound/Audios mobs/Son ver (les 2) course nerveux.wav"
+dest_files=["res://.godot/imported/Son ver (les 2) course nerveux.wav-7aedc2c7d4027c24ee65dd86acdc01d4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

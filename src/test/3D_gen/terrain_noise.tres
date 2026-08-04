@@ -1,0 +1,9 @@
+[gd_resource type="FastNoiseLite" format=3 uid="uid://dhxgnqma61oxx"]
+
+[resource]
+noise_type = 0
+seed = -36
+frequency = 0.00019999999999999998
+fractal_ping_pong_strength = 3.0
+cellular_distance_function = 1
+cellular_return_type = 3

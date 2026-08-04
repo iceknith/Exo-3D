@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cn2f77uobx6pa"
+path="res://.godot/imported/Bruit de marche nickel.wav-3c0ec4ee288dda24193576db542de9dd.sample"
+
+[deps]
+
+source_file="res://assets/sound/Sound MARCHE/Bruit de marche nickel.wav"
+dest_files=["res://.godot/imported/Bruit de marche nickel.wav-3c0ec4ee288dda24193576db542de9dd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

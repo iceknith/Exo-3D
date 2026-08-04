@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2ouvnclvdh8v"
+path="res://.godot/imported/Bruit bébé scarabe.wav-0dc4c0916eca070e28efa3904648a363.sample"
+
+[deps]
+
+source_file="res://assets/sound/Audios mobs/Bruit bébé scarabe.wav"
+dest_files=["res://.godot/imported/Bruit bébé scarabe.wav-0dc4c0916eca070e28efa3904648a363.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://cxfbh3jlc7ofj"]
+
+[ext_resource type="Script" uid="uid://0f4h2slj8qfg" path="res://src/test/3D_gen/test.gd" id="1_8r52w"]
+[ext_resource type="PackedScene" uid="uid://bs8eebginllvj" path="res://src/test/player.tscn" id="1_py6vx"]
+[ext_resource type="FastNoiseLite" uid="uid://dhxgnqma61oxx" path="res://src/test/3D_gen/terrain_noise.tres" id="2_8r52w"]
+[ext_resource type="ZN_FastNoiseLite" uid="uid://bp3pek8jshtgc" path="res://src/test/3D_gen/terrain_noise2.tres" id="3_0xgxm"]
+[ext_resource type="PackedScene" uid="uid://dbxv6l2pufhdf" path="res://src/test/3D_gen/test_tree.tscn" id="4_25ln6"]
+[ext_resource type="Script" uid="uid://dnf57yl4u6kfc" path="res://src/test/3D_gen/voxel_terrain.gd" id="5_0xgxm"]
+[ext_resource type="Texture2D" uid="uid://chtpu3qushbej" path="res://assets/petits_trucs/buissons/Amas herbe 1.png" id="5_6jqch"]
+[ext_resource type="Script" uid="uid://mk1nx4fkl8h0" path="res://src/test/3D_gen/voxel_instancer.gd" id="6_b0px6"]
+[ext_resource type="Shader" uid="uid://bqtmilhvl5e0y" path="res://src/test/3D_gen/edge_detect.gdshader" id="6_oa2oo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8r52w"]
+albedo_color = Color(1, 0.64705884, 0.25490198, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wu8kj"]
+material = SubResource("StandardMaterial3D_8r52w")
+
+[sub_resource type="Environment" id="Environment_25ln6"]
+background_mode = 5
+background_energy_multiplier = 0.0
+ambient_light_energy = 0.0
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_light_energy = 0.0
+fog_density = 1.0
+fog_depth_curve = 0.7845848
+fog_depth_begin = 70.0
+volumetric_fog_density = 0.1594
+
+[sub_resource type="VoxelGeneratorGraph" id="VoxelGeneratorGraph_py6vx"]
+graph_data = {
+"connections": [[9, 0, 8, 1], [8, 0, 11, 0], [8, 0, 4, 0], [5, 0, 13, 0], [5, 0, 8, 0], [16, 0, 9, 0]],
+"nodes": {
+"11": {
+"auto_connect": false,
+"fraction_period": 10.0,
+"gui_position": Vector2(1340, 280),
+"max_value": 1.0,
+"min_value": -1.0,
+"mode": 1,
+"type": "SdfPreview"
+},
+"13": {
+"auto_connect": false,
+"fraction_period": 10.0,
+"gui_position": Vector2(1120, -80),
+"max_value": 1.0,
+"min_value": -1.0,
+"mode": 0,
+"type": "SdfPreview"
+},
+"16": {
+"auto_connect": true,
+"gui_position": Vector2(520, 440),
+"noise": ExtResource("3_0xgxm"),
+"type": "FastNoise2D",
+"x": 0.0,
+"y": 0.0
+},
+"4": {
+"auto_connect": true,
+"gui_position": Vector2(1360, 160),
+"type": "OutputSDF"
+},
+"5": {
+"auto_connect": true,
+"gui_position": Vector2(800, 160),
+"height": 0.0,
+"type": "SdfPlane",
+"y": 0.0
+},
+"6": {
+"auto_connect": true,
+"gui_position": Vector2(560, 300),
+"noise": ExtResource("2_8r52w"),
+"type": "Noise2D",
+"x": 0.0,
+"y": 0.0
+},
+"8": {
+"auto_connect": false,
+"gui_position": Vector2(1120, 160),
+"type": "Add"
+},
+"9": {
+"auto_connect": false,
+"b": 75.0,
+"gui_position": Vector2(840, 300),
+"type": "Multiply"
+}
+},
+"version": 2
+}
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_8r52w"]
+textures_ignore_air_voxels = true
+
+[sub_resource type="VoxelInstanceGenerator" id="VoxelInstanceGenerator_jqbfp"]
+density = 0.02
+random_rotation = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_25ln6"]
+
+[sub_resource type="VoxelInstanceLibraryMultiMeshItem" id="VoxelInstanceLibraryMultiMeshItem_6jqch"]
+resource_name = "Trees"
+name = "Trees"
+generator = SubResource("VoxelInstanceGenerator_jqbfp")
+scene = ExtResource("4_25ln6")
+mesh = SubResource("BoxMesh_25ln6")
+gi_mode = 0
+
+[sub_resource type="VoxelInstanceGenerator" id="VoxelInstanceGenerator_25ln6"]
+density = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oa2oo"]
+transparency = 2
+alpha_scissor_threshold = 0.1
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("5_6jqch")
+texture_filter = 2
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_b0px6"]
+material = SubResource("StandardMaterial3D_oa2oo")
+size = Vector2(3.475, 2.025)
+center_offset = Vector3(0, 0.52, 0)
+
+[sub_resource type="VoxelInstanceLibraryMultiMeshItem" id="VoxelInstanceLibraryMultiMeshItem_oa2oo"]
+resource_name = "Grass"
+name = "Grass"
+generator = SubResource("VoxelInstanceGenerator_25ln6")
+mesh = SubResource("QuadMesh_b0px6")
+cast_shadow = 2
+collision_layer = 0
+collision_mask = 0
+
+[sub_resource type="VoxelInstanceLibrary" id="VoxelInstanceLibrary_b0px6"]
+_data = [0, 1, SubResource("VoxelInstanceLibraryMultiMeshItem_6jqch"), 2, SubResource("VoxelInstanceLibraryMultiMeshItem_oa2oo")]
+
+[sub_resource type="Curve3D" id="Curve3D_7js0a"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6.3868035853306395, 7.736942849574803, -9.748449320897343, 0, 0, 0, 0, 0, 0, 3.7424059331019777, 5.833885751186131, -7.431631083592658),
+"tilts": PackedFloat64Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7js0a"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xgxm"]
+material = SubResource("StandardMaterial3D_7js0a")
+size = Vector3(0.1, 0.3, 0.1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3vg6x"]
+transform_format = 1
+mesh = SubResource("BoxMesh_0xgxm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b0px6"]
+shader = ExtResource("6_oa2oo")
+shader_parameter/Mx = Basis(-1, 0, 1, -2, 0, 2, -1, 0, 1)
+shader_parameter/My = Basis(-1, -2, -1, 0, 0, 0, 1, 2, 1)
+shader_parameter/music_vec4 = Vector4(0, 0, 0, 0)
+shader_parameter/intensity = 1.0
+shader_parameter/max_threshold = 2.0
+shader_parameter/attenuation = 2.0
+
+[node name="Test" type="Node3D" unique_id=611352195]
+script = ExtResource("1_8r52w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1454422830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.443430919495405, -53.411367623223434, -2.639817472369978)
+mesh = SubResource("SphereMesh_wu8kj")
+
+[node name="Player" parent="." unique_id=1571641872 instance=ExtResource("1_py6vx")]
+LOOK_SENSIVITY = 0.006
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=834030450]
+environment = SubResource("Environment_25ln6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=153348666]
+transform = Transform3D(1, 0, 0, 0, 0.3046616192719208, 0.95246065417035, 0, -0.95246065417035, 0.3046616192719208, 0, 0, 0)
+visible = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1546927721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.423919737289307, -2.2738455244091416, -22.75986654740891)
+
+[node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=1354874892 node_paths=PackedStringArray("object")]
+generator = SubResource("VoxelGeneratorGraph_py6vx")
+mesher = SubResource("VoxelMesherTransvoxel_8r52w")
+use_gpu_generation = true
+script = ExtResource("5_0xgxm")
+object = NodePath("../MeshInstance3D")
+metadata/_edit_lock_ = true
+
+[node name="VoxelInstancer" type="VoxelInstancer" parent="VoxelTerrain" unique_id=1329221434]
+library = SubResource("VoxelInstanceLibrary_b0px6")
+script = ExtResource("6_b0px6")
+
+[node name="Path3D" type="Path3D" parent="VoxelTerrain" unique_id=410322008]
+curve = SubResource("Curve3D_7js0a")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="VoxelTerrain" unique_id=603628939]
+multimesh = SubResource("MultiMesh_3vg6x")
+
+[node name="Shader" type="ColorRect" parent="." unique_id=921777290]
+visible = false
+material = SubResource("ShaderMaterial_b0px6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="block_loaded" from="VoxelTerrain" to="VoxelTerrain" method="_on_block_loaded"]
+[connection signal="mesh_block_entered" from="VoxelTerrain" to="VoxelTerrain" method="_on_mesh_block_entered"]
+[connection signal="mesh_block_exited" from="VoxelTerrain" to="VoxelTerrain" method="_on_mesh_block_exited"]

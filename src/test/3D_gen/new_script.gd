@@ -1,0 +1,1 @@
+extends VoxelGeneratorNoise2D

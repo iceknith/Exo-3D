@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dubksa60r1tk6"]
+
+[ext_resource type="Texture2D" uid="uid://dnwj7rkk7n441" path="res://assets/arbres/Arbre 6.png" id="1_4hmbl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hmbl"]
+albedo_texture = ExtResource("1_4hmbl")
+texture_filter = 2
+billboard_mode = 2
+proximity_fade_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_u5sig"]
+material = SubResource("StandardMaterial3D_4hmbl")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4hmbl"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=795743691]
+
+[node name="MeshInstance_LOD0" type="MeshInstance3D" parent="." unique_id=1732702399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8655442088934553, 0)
+mesh = SubResource("QuadMesh_u5sig")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1955153370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8678327053521389, 0)
+shape = SubResource("SphereShape3D_4hmbl")

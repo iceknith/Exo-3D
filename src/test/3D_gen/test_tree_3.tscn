@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://tqr6868rwpsu"]
+
+[ext_resource type="Texture2D" uid="uid://d3ar2nyhftpx1" path="res://assets/arbres/Arbre 5.png" id="1_cicpl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhkrh"]
+transparency = 2
+alpha_scissor_threshold = 0.1
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_cicpl")
+texture_filter = 2
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_868e3"]
+material = SubResource("StandardMaterial3D_mhkrh")
+size = Vector2(8.3, 12.1)
+center_offset = Vector3(0.525, 4.43, 0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hwjvk"]
+height = 8.059943
+radius = 0.7232543
+
+[node name="TestTree3" type="StaticBody3D" unique_id=575381235]
+
+[node name="MeshInstance_LOD0" type="MeshInstance3D" parent="." unique_id=1097522942]
+cast_shadow = 2
+mesh = SubResource("QuadMesh_868e3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1905792370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.043778571160816, 0)
+shape = SubResource("CylinderShape3D_hwjvk")

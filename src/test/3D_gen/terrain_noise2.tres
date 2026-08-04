@@ -1,0 +1,4 @@
+[gd_resource type="ZN_FastNoiseLite" format=3 uid="uid://bp3pek8jshtgc"]
+
+[resource]
+period = 500.0001

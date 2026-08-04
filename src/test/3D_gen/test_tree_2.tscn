@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cq15lw5oymxnf"]
+
+[ext_resource type="Shader" uid="uid://04h7q3c1n51l" path="res://src/test/3D_gen/tree_texture.gdshader" id="1_phoe3"]
+[ext_resource type="Texture2D" uid="uid://c1r35bokwq1ks" path="res://assets/arbres/Arbre 7.png" id="2_ufmtg"]
+[ext_resource type="Texture2D" uid="uid://d3ar2nyhftpx1" path="res://assets/arbres/Arbre 5.png" id="3_ovw8y"]
+[ext_resource type="Texture2D" uid="uid://dnwj7rkk7n441" path="res://assets/arbres/Arbre 6.png" id="4_68oka"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mrwis"]
+render_priority = 0
+shader = ExtResource("1_phoe3")
+shader_parameter/albedo_textures = Array[Texture2D]([ExtResource("2_ufmtg"), ExtResource("3_ovw8y"), ExtResource("4_68oka")])
+
+[sub_resource type="QuadMesh" id="QuadMesh_v2j8d"]
+material = SubResource("ShaderMaterial_mrwis")
+size = Vector2(9.85, 12.25)
+center_offset = Vector3(0.555, 6.13, 0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hwjvk"]
+height = 8.059943
+radius = 0.7232543
+
+[node name="TestTree2" type="StaticBody3D" unique_id=575381235]
+
+[node name="MeshInstance_LOD0" type="MeshInstance3D" parent="." unique_id=1097522942]
+cast_shadow = 2
+mesh = SubResource("QuadMesh_v2j8d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1905792370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.043778571160816, 0)
+shape = SubResource("CylinderShape3D_hwjvk")

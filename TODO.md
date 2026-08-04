@@ -1,0 +1,34 @@
+- [ ] Génération du monde
+    - [ ] Créer la génération du monde
+    - [ ] Créer les lacs
+    - [ ] Ajouter la végétation dynamique
+        - [ ] Arbres
+        - [ ] Rochers
+        - [ ] Feuilles hautes (multimesh)
+        - [ ] Feuilles basses (multimesh)
+    - [ ] Génération avancée
+        - [ ] Système de modules
+        - [ ] Génération des traces
+        - [ ] Génération des mobs
+- [ ] Créatures
+    - [ ] Module de mouvement
+    - [ ] Pathfinding
+    - [ ] Noeud machine état
+        - [ ] Réfléchir aux différents états d'une créature
+- [ ] Joueur
+    - [ ] Module de mouvement spécifique au joueur
+    - [ ] Machine état
+        - [ ] Idle
+        - [ ] Marcher
+        - [ ] Scan
+        - [ ] Prendre des dégats
+        - [ ] Invincible
+    - [ ] Minimap
+    - [ ] View des AABB des mobs
+- [ ] Catalogue
+    - [ ] Voir la geule des animaux qu'on a scannés, une petite description et une possibilité de jouer leur audio
+- [ ] Vaisseau
+    - [ ] Shop pour acheter des upgrades
+- [ ] Menu
+    - [ ] Commencer la campagne
+    - [ ] Faire une run custom ?

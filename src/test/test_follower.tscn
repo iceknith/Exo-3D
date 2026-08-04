@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://do3bdr5fmad06"]
+
+[ext_resource type="Script" uid="uid://dg47kiq2yx6mu" path="res://src/test/test_follower.gd" id="1_85w5q"]
+
+[sub_resource type="Curve3D" id="Curve3D_85w5q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vg6x"]
+albedo_color = Color(0, 1, 0.41960785, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_wu8kj"]
+material = SubResource("StandardMaterial3D_3vg6x")
+
+[node name="TestFollower" type="Path3D" unique_id=106839452]
+curve = SubResource("Curve3D_85w5q")
+script = ExtResource("1_85w5q")
+
+[node name="RefreshMoveTime" type="Timer" parent="." unique_id=435867136]
+wait_time = 0.4
+autostart = true
+
+[node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1862223755]
+transform = Transform3D(-0.9953395102846847, 0.0827376664702221, 0.04953521790914046, 1.3877787807814446e-17, 0.5136767388702052, -0.8579838040101171, -0.09643266700783373, -0.8539851793156208, -0.5112827537117041, 7.443383631234606, 6.60377502483616, 5.1543974522932405)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PathFollow3D" unique_id=2023610046]
+mesh = SubResource("SphereMesh_wu8kj")
+
+[connection signal="timeout" from="RefreshMoveTime" to="." method="_on_refresh_move_time_timeout"]
