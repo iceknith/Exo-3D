@@ -1,0 +1,98 @@
+[gd_resource type="VoxelGeneratorGraph" format=3 uid="uid://cew5g1ubfhbxr"]
+
+[ext_resource type="ZN_FastNoiseLite" uid="uid://es4ed0udxejg" path="res://src/world/terrain/world_gen_nosie.tres" id="1_i7eec"]
+
+[sub_resource type="Curve" id="Curve_i7eec"]
+_limits = [-1.0, 1.0, -1.0, 1.0]
+_data = [Vector2(-1, -1), 0.0, 2.0, 0, 0, Vector2(1, 1), 2.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+graph_data = {
+"connections": [[9, 0, 10, 1], [1, 0, 6, 0], [10, 0, 11, 1], [11, 0, 12, 1], [12, 0, 15, 0], [13, 0, 5, 1], [15, 0, 4, 0], [2, 0, 5, 0], [3, 0, 6, 1], [5, 0, 12, 0], [6, 0, 11, 0], [7, 0, 10, 0], [7, 0, 13, 1]],
+"nodes": {
+"1": {
+"auto_connect": false,
+"gui_position": Vector2(280, 420),
+"type": "InputX"
+},
+"10": {
+"auto_connect": false,
+"gui_position": Vector2(480, 1000),
+"name": &"EffectiveHeight",
+"type": "Add"
+},
+"11": {
+"auto_connect": false,
+"gui_position": Vector2(760, 440),
+"type": "Multiply"
+},
+"12": {
+"auto_connect": false,
+"gui_position": Vector2(980, 420),
+"type": "Add"
+},
+"13": {
+"a": -1.0,
+"auto_connect": false,
+"gui_position": Vector2(480, 800),
+"name": &"Invert",
+"type": "Multiply"
+},
+"15": {
+"auto_connect": false,
+"b": 10.0,
+"gui_position": Vector2(1140, 420),
+"name": &"Sharpness",
+"type": "Multiply"
+},
+"16": {
+"auto_connect": false,
+"curve": SubResource("Curve_i7eec"),
+"gui_position": Vector2(580, 360),
+"type": "Curve",
+"x": 0.0
+},
+"2": {
+"auto_connect": false,
+"gui_position": Vector2(320, 680),
+"type": "InputY"
+},
+"3": {
+"auto_connect": false,
+"gui_position": Vector2(280, 520),
+"type": "InputZ"
+},
+"4": {
+"auto_connect": true,
+"gui_position": Vector2(1380, 420),
+"type": "OutputSDF"
+},
+"5": {
+"auto_connect": true,
+"gui_position": Vector2(760, 800),
+"type": "SdfPlane"
+},
+"6": {
+"auto_connect": true,
+"gui_position": Vector2(400, 440),
+"noise": ExtResource("1_i7eec"),
+"type": "FastNoise2D"
+},
+"7": {
+"auto_connect": false,
+"gui_position": Vector2(200, 840),
+"name": &"WaterDepth",
+"type": "Constant",
+"value": -10.0
+},
+"9": {
+"auto_connect": false,
+"gui_position": Vector2(200, 1060),
+"name": &"WorldHeight",
+"type": "Constant",
+"value": 40.0
+}
+},
+"version": 2
+}

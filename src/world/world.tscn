@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7tfxnfvcd3w7"]
+
+[ext_resource type="Script" uid="uid://lpnnsnffwexs" path="res://src/world/world.gd" id="1_gjduy"]
+[ext_resource type="PackedScene" uid="uid://cg1cfvi2gq18p" path="res://src/world/terrain/terrain.tscn" id="2_ka4mm"]
+[ext_resource type="PackedScene" uid="uid://brpdrhcj3mbny" path="res://src/entities/player/player.tscn" id="3_jte2u"]
+
+[node name="World" type="Node3D" unique_id=151504398]
+script = ExtResource("1_gjduy")
+
+[node name="Terrain" parent="." unique_id=119547357 instance=ExtResource("2_ka4mm")]
+
+[node name="Player" parent="." unique_id=685047739 instance=ExtResource("3_jte2u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332.70697, 7.683157, -3.778369)

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bjfq6i7rnplud"]
+
+[ext_resource type="PackedScene" uid="uid://b7tfxnfvcd3w7" path="res://src/world/world.tscn" id="1_eewff"]
+[ext_resource type="Shader" uid="uid://4lr86y3oh5ue" path="res://src/postprocessing/edge_detect.gdshader" id="2_gh0ne"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eewff"]
+shader = ExtResource("2_gh0ne")
+shader_parameter/Mx = Basis(-1, 0, 1, -2, 0, 2, -1, 0, 1)
+shader_parameter/My = Basis(-1, -2, -1, 0, 0, 0, 1, 2, 1)
+shader_parameter/music_vec4 = Vector4(0, 0, 0, 0)
+shader_parameter/intensity = 1.0
+shader_parameter/max_threshold = 2.0
+shader_parameter/attenuation = 2.0
+
+[node name="Main" type="Node" unique_id=714687021]
+
+[node name="World" parent="." unique_id=151504398 instance=ExtResource("1_eewff")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1713497179]
+material = SubResource("ShaderMaterial_eewff")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

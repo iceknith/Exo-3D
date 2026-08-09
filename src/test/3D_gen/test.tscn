@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxfbh3jlc7ofj"]
 
 [ext_resource type="Script" uid="uid://0f4h2slj8qfg" path="res://src/test/3D_gen/test.gd" id="1_8r52w"]
-[ext_resource type="PackedScene" uid="uid://bs8eebginllvj" path="res://src/test/player.tscn" id="1_py6vx"]
+[ext_resource type="PackedScene" uid="uid://bs8eebginllvj" path="res://src/test/test_player.tscn" id="1_py6vx"]
 [ext_resource type="FastNoiseLite" uid="uid://dhxgnqma61oxx" path="res://src/test/3D_gen/terrain_noise.tres" id="2_8r52w"]
 [ext_resource type="ZN_FastNoiseLite" uid="uid://bp3pek8jshtgc" path="res://src/test/3D_gen/terrain_noise2.tres" id="3_0xgxm"]
 [ext_resource type="PackedScene" uid="uid://dbxv6l2pufhdf" path="res://src/test/3D_gen/test_tree.tscn" id="4_25ln6"]
@@ -140,8 +140,8 @@ _data = [0, 1, SubResource("VoxelInstanceLibraryMultiMeshItem_6jqch"), 2, SubRes
 
 [sub_resource type="Curve3D" id="Curve3D_7js0a"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6.3868035853306395, 7.736942849574803, -9.748449320897343, 0, 0, 0, 0, 0, 0, 3.7424059331019777, 5.833885751186131, -7.431631083592658),
-"tilts": PackedFloat64Array(0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6.3868036, 7.736943, -9.748449, 0, 0, 0, 0, 0, 0, 3.742406, 5.8338857, -7.431631),
+"tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
@@ -169,7 +169,7 @@ shader_parameter/attenuation = 2.0
 script = ExtResource("1_8r52w")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1454422830]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.443430919495405, -53.411367623223434, -2.639817472369978)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.443431, -53.41137, -2.6398175)
 mesh = SubResource("SphereMesh_wu8kj")
 
 [node name="Player" parent="." unique_id=1571641872 instance=ExtResource("1_py6vx")]
@@ -179,11 +179,11 @@ LOOK_SENSIVITY = 0.006
 environment = SubResource("Environment_25ln6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=153348666]
-transform = Transform3D(1, 0, 0, 0, 0.3046616192719208, 0.95246065417035, 0, -0.95246065417035, 0.3046616192719208, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.30466163, 0.95246065, 0, -0.95246065, 0.30466163, 0, 0, 0)
 visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1546927721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.423919737289307, -2.2738455244091416, -22.75986654740891)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.42392, -2.2738454, -22.759867)
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=1354874892 node_paths=PackedStringArray("object")]
 generator = SubResource("VoxelGeneratorGraph_py6vx")
@@ -204,7 +204,6 @@ curve = SubResource("Curve3D_7js0a")
 multimesh = SubResource("MultiMesh_3vg6x")
 
 [node name="Shader" type="ColorRect" parent="." unique_id=921777290]
-visible = false
 material = SubResource("ShaderMaterial_b0px6")
 anchors_preset = 15
 anchor_right = 1.0

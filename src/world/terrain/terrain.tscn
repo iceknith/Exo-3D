@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cg1cfvi2gq18p"]
+
+[ext_resource type="VoxelGeneratorGraph" uid="uid://cew5g1ubfhbxr" path="res://src/world/terrain/terrain_generator_graph.tres" id="1_72k34"]
+[ext_resource type="Script" uid="uid://cun4eft8tae70" path="res://src/world/terrain/Terrain.cs" id="2_4vd5s"]
+[ext_resource type="Script" uid="uid://0p0gkwva0arl" path="res://src/world/terrain/water/Water.cs" id="3_exmrx"]
+[ext_resource type="PlaneMesh" uid="uid://boudraovc2qvj" path="res://src/world/terrain/water/water_mesh.tres" id="4_f43lc"]
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_nbkc5"]
+
+[node name="Terrain" type="VoxelTerrain" unique_id=119547357]
+generator = ExtResource("1_72k34")
+mesher = SubResource("VoxelMesherTransvoxel_nbkc5")
+max_view_distance = 256
+script = ExtResource("2_4vd5s")
+
+[node name="Water" type="Node3D" parent="." unique_id=1909926005]
+script = ExtResource("3_exmrx")
+WaterMesh = ExtResource("4_f43lc")

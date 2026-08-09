@@ -1,0 +1,8 @@
+[gd_resource type="ZN_FastNoiseLite" format=3 uid="uid://es4ed0udxejg"]
+
+[resource]
+noise_type = 3
+seed = 37
+period = 1000.0001
+fractal_type = 3
+fractal_octaves = 10

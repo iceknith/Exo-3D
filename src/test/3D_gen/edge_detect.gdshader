@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 uniform mat3 Mx = mat3(vec3(-1, 0, 1), vec3(-2, 0, 2), vec3(-1, 0, 1));
 uniform mat3 My = mat3(vec3(-1, -2, -1), vec3(0), vec3(1, 2, 1));
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, repeat_enable, filter_nearest;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, repeat_disable, filter_nearest;
 
 uniform vec4 music_vec4 = vec4(0);
 

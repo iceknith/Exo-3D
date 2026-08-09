@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="exo-3d-4.7"
-run/main_scene="uid://cxfbh3jlc7ofj"
-config/features=PackedStringArray("4.7", "Double Precision", "Forward Plus")
+run/main_scene="uid://bjfq6i7rnplud"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -26,6 +26,10 @@ window/size/viewport_height=1080
 window/stretch/mode="viewport"
 window/stretch/scale=3.0
 window/vsync/vsync_mode=0
+
+[dotnet]
+
+project/assembly_name="exo-3d-4.7"
 
 [editor_plugins]
 

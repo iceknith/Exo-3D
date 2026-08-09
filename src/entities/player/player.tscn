@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://brpdrhcj3mbny"]
+
+[ext_resource type="Script" uid="uid://c4y0wlpfeft0f" path="res://src/entities/entity.gd" id="1_4m8ck"]
+[ext_resource type="Script" uid="uid://m5oxgcnfi5cv" path="res://src/entities/player/player_movement_manager.gd" id="2_vt6n5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wu8kj"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_4m8ck"]
+dof_blur_far_distance = 20.0
+dof_blur_far_transition = 20.0
+
+[node name="Player" type="CharacterBody3D" unique_id=685047739]
+script = ExtResource("1_4m8ck")
+metadata/_custom_type_script = "uid://c4y0wlpfeft0f"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1118124366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wu8kj")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=685091545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+attributes = SubResource("CameraAttributesPractical_4m8ck")
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera3D" unique_id=1923228131]
+light_energy = 5.0
+spot_range = 50.0
+spot_angle = 25.0
+spot_angle_attenuation = 1.2311404
+
+[node name="PeripheralVision" type="SpotLight3D" parent="Camera3D" unique_id=2015269259]
+light_color = Color(0.98039216, 0.98039216, 1, 1)
+light_energy = 2.0
+spot_range = 17.147732
+spot_attenuation = 1.5
+spot_angle = 75.0
+spot_angle_attenuation = 2.8284235
+
+[node name="VoxelViewer" type="VoxelViewer" parent="." unique_id=1851015551]
+view_distance = 48
+enabled_in_editor = true
+
+[node name="PlayerMovementManager" type="Node" parent="." unique_id=1986912962 node_paths=PackedStringArray("player", "camera")]
+script = ExtResource("2_vt6n5")
+LOOK_SENSIVITY = 0.004
+JUMP_VELOCITY = 10.0
+player = NodePath("..")
+camera = NodePath("../Camera3D")

@@ -1,6 +1,6 @@
 - [ ] Génération du monde
-    - [ ] Créer la génération du monde
-    - [ ] Créer les lacs
+    - [X] Créer la génération du monde
+    - [X] Créer les lacs
     - [ ] Ajouter la végétation dynamique
         - [ ] Arbres
         - [ ] Rochers

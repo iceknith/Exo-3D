@@ -1,0 +1,55 @@
+[gd_resource type="PlaneMesh" format=3 uid="uid://boudraovc2qvj"]
+
+[ext_resource type="Shader" uid="uid://26w5kuync7jj" path="res://src/world/terrain/water/water_shader.gdshader" id="1_vbu7n"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_upxdv"]
+noise_type = 3
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f43lc"]
+noise = SubResource("FastNoiseLite_upxdv")
+seamless = true
+as_normal_map = true
+bump_strength = 7.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kdwp6"]
+noise_type = 3
+seed = 10
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vbu7n"]
+noise = SubResource("FastNoiseLite_kdwp6")
+seamless = true
+as_normal_map = true
+bump_strength = 3.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vbu7n"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kdwp6"]
+noise = SubResource("FastNoiseLite_vbu7n")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xtcop"]
+render_priority = 0
+shader = ExtResource("1_vbu7n")
+shader_parameter/albedo = Color(0, 0.25, 0.5, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.4570000217075
+shader_parameter/rim = 0.2
+shader_parameter/normal1_texture = SubResource("NoiseTexture2D_f43lc")
+shader_parameter/normal2_texture = SubResource("NoiseTexture2D_vbu7n")
+shader_parameter/normal_time_scale = 0.010000000475
+shader_parameter/normal1_dir = Vector2(2, 0)
+shader_parameter/normal2_dir = Vector2(0, 1)
+shader_parameter/normal1_pos_scale = 0.1
+shader_parameter/normal2_pos_scale = 0.1
+shader_parameter/wave_noise = SubResource("NoiseTexture2D_kdwp6")
+shader_parameter/wave_height = 1.0
+shader_parameter/wave_time_scale = 0.008
+shader_parameter/wave_dir = Vector2(-1, 0)
+shader_parameter/wave_pos_scale = 0.01
+
+[resource]
+material = SubResource("ShaderMaterial_xtcop")
+size = Vector2(96, 96)
+subdivide_width = 16
+subdivide_depth = 16
